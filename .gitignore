@@ -1,0 +1,15 @@
+# Decrypted data and working notes never leave this machine
+.local/
+data.json
+*.plain.json
+
+# clasp login token / local settings
+.clasprc.json
+.claude/settings.local.json
+
+node_modules/
+.DS_Store
+
+# clasp project pointer (local only)
+apps-script/.clasp.json
+.claude/launch.json

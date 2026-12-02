@@ -59,7 +59,12 @@ function pad_(s) { while (s.length % 4) s += '='; return s; }
 function esc_(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function page_(body) {
   return HtmlService.createHtmlOutput(
-    '<style>body{font:16px/1.5 Inter,Arial,sans-serif;color:#17195a;background:#fff6fa;padding:40px;max-width:640px}' +
-    'h1{font-size:26px}a{color:#ff4f9a;font-weight:600}.err{color:#b00020}</style>' + body
+    '<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">' +
+    '<style>body{margin:0;font:16px/1.5 Inter,Arial,sans-serif;color:#000;background:#fff}' +
+    'header{background:#000;color:#fff;padding:28px 40px}main{padding:28px 40px;max-width:640px}' +
+    'h1{font-family:Unbounded,Inter,Arial,sans-serif;font-size:26px;margin:0}' +
+    'a{color:#000;font-weight:600}a:focus-visible{outline:3px solid #888;outline-offset:2px}' +
+    '.err{color:#000;border-left:4px solid #000;padding-left:10px}small{color:#555}</style>' +
+    body.replace(/^<h1>(.*?)<\/h1>/, '<header><h1>$1</h1></header><main>') + '</main>'
   ).setTitle('TSA Creds deck maker');
 }
