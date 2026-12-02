@@ -8,14 +8,14 @@
    PICTURE: the card grid + the deck tray beside it are the picture.
    COLOUR and TYPE: TSA hot pink field + deep navy ink, white cards. Unbounded / Inter.
    LAYOUT: pink header band with year tabs, filters, grid left, sticky tray right; stacks under 900px. */
-:root{color-scheme:light dark;--pink:#ff4f9a;--navy:#17195a;--bg:light-dark(#fff6fa,#0e0f2e);--card:light-dark(#fff,#191b48);--ink:light-dark(#17195a,#f3f1ff);--mute:light-dark(#5b5d88,#a9abd6);--line:light-dark(#f0d6e3,#2c2f6b);--chip:light-dark(#ffe3ef,#2a2c66)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--pink:#000;--navy:#000;--bg:#fff;--card:#fff;--ink:#000;--mute:#555;--line:#d6d6d6;--chip:#efefef}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,Inter,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;border-radius:999px;padding:10px 16px;min-height:40px;background:var(--chip);font-weight:600}
-button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #888;outline-offset:2px}
 .pri{background:var(--pink);color:#fff}.pri:disabled{opacity:.45;cursor:not-allowed}
 .ghost{background:transparent;border:1.5px solid var(--line)}
 input,select,textarea{font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--card);width:100%}
@@ -48,19 +48,19 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;padding:20p
 .card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;align-items:center}
 .card .acts button{padding:6px 12px;min-height:36px;font-size:13px}
 .card .acts a{font-size:13px;color:var(--ink)}
-.flag{font-size:11px;padding:1px 6px;border-radius:6px;background:#ffd84d;color:#3b2a00;margin-left:6px;vertical-align:2px;font-family:Inter}
+.flag{font-size:11px;padding:1px 6px;border-radius:6px;background:#e6e6e6;color:#000;margin-left:6px;vertical-align:2px;font-family:Inter}
 aside{position:sticky;top:12px;align-self:start;background:var(--navy);color:#fff;border-radius:22px;padding:20px;display:grid;gap:12px;max-height:calc(100vh - 24px);overflow:auto}
-aside h2{font-size:22px}aside input{background:#fff;color:#17195a}
+aside h2{font-size:22px}aside input{background:#fff;color:#000}
 .tray{display:grid;gap:6px;list-style:none;margin:0;padding:0}
 .tray li{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;font-size:14px}
 .tray li span{flex:1}.tray li button{padding:2px 9px;min-height:30px;background:rgba(255,255,255,.15);color:#fff;font-size:13px}
 .opts{display:grid;gap:4px;font-size:14px}.opts label{display:flex;gap:8px;align-items:center}.opts input{width:auto}
 .log{font-size:13px;background:rgba(0,0,0,.25);border-radius:12px;padding:10px;white-space:pre-wrap;display:none}
-.log a{color:#ffb3d3}
-.made{font-size:13px;display:grid;gap:4px}.made a{color:#ffb3d3}
+.log a{color:#fff}
+.made{font-size:13px;display:grid;gap:4px}.made a{color:#fff}
 .empty{padding:40px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
 dialog{border:0;border-radius:20px;padding:0;width:min(640px,94vw);background:var(--card);color:var(--ink)}
-dialog::backdrop{background:rgba(10,10,40,.55)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog form{padding:22px;display:grid;gap:10px}
 dialog .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog label{font-size:13px;color:var(--mute);display:grid;gap:4px}
@@ -73,21 +73,21 @@ dialog .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1
 .how h2{font-size:20px;color:#fff;margin:0 0 4px}
 .how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:8px;counter-reset:s;max-width:720px}
 .how li{counter-increment:s;font-size:15px;line-height:1.4;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center}
-.how li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--pink);display:grid;place-items:center;font:700 13px Unbounded,sans-serif}
+.how li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font:700 13px Unbounded,sans-serif}
 .how b{margin-right:6px}.how span{opacity:.82}
-.how a{color:#ffb3d3}
+.how a{color:#fff}
 .how .x{background:rgba(255,255,255,.15);color:#fff;padding:4px 12px;min-height:32px;font-size:13px;flex:none}
 .addbox{border-top:1px solid rgba(255,255,255,.18);padding-top:16px;display:grid;gap:10px}
 .addhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .addhead p{margin:0;font-size:14px;opacity:.82;max-width:70ch}
 .tplbtn{display:inline-flex;align-items:center;background:var(--pink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;min-height:40px}
-.how .tplbtn{color:#fff}
+.how .tplbtn{color:#000;background:#fff}aside .pri{background:#fff;color:#000}
 .howbtn{display:none;margin:0 0 12px;font-size:13px;padding:6px 12px;min-height:34px}
 #lock{position:fixed;inset:0;z-index:50;background:var(--pink);display:grid;place-items:center;padding:20px}
 #lock form{background:var(--card);color:var(--ink);border-radius:22px;padding:28px;width:min(380px,100%);display:grid;gap:12px}
-#lock h1{font-size:26px}#lock .err{color:#c0003a;font-size:14px;min-height:1em;margin:0}
+#lock h1{font-size:26px}#lock .err{color:#000;font-size:14px;min-height:1em;margin:0}
 body.locked{overflow:hidden}
-.banner{background:#ffd84d;color:#3b2a00;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px;display:none}
+.banner{background:#e6e6e6;color:#000;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px;display:none}
 @media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;max-height:none}}
 @media(max-width:600px){dialog .two{grid-template-columns:1fr}.row .lab{width:100%}}
 @media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s,border-color .15s}}
@@ -145,7 +145,7 @@ body.locked{overflow:hidden}
    <label><input type="checkbox" id="oEnd" checked> Thank you slide</label>
   </div>
   <button class="pri" id="make" disabled>Make deck in Google Slides</button>
-  <div class="note" style="color:#c9cbf2" id="trayNote"></div>
+  <div class="note" style="color:#bbb" id="trayNote"></div>
   <div class="log" id="log" role="status"></div>
   <div class="made" id="made"></div>
  </aside>
@@ -208,7 +208,7 @@ function render(){
 }
 function card(p){const sel=st.tray.includes(p.id);const s=list(p.slides);
  return `<article class="card${sel?' sel':''}${p.archived?' arch':''}" data-id="${esc(p.id)}">
- <div class="yr">${esc(p.year)}${p.yearOk?'':'<span class="flag" title="Year estimated from the creds deck it first appeared in">est.</span>'}${p.archived?'<span class="flag" style="background:#c9cbf2;color:#17195a">archive</span>':''}</div>
+ <div class="yr">${esc(p.year)}${p.yearOk?'':'<span class="flag" title="Year estimated from the creds deck it first appeared in">est.</span>'}${p.archived?'<span class="flag" style="background:#bbb;color:#000">archive</span>':''}</div>
  <h3>${esc(p.client)}</h3><div class="t">${esc(p.title)}</div><p>${esc(p.summary)}</p>
  <div class="tags">${list(p.industry).map(t=>`<span class="tag ind">${esc(t)}</span>`).join('')}${list(p.services).filter(t=>TYPES.includes(t)).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
  <div class="acts"><button class="${sel?'':'pri'}" data-a="pick">${sel?'In tray ✓':'Add to deck'}</button>
@@ -218,7 +218,7 @@ function card(p){const sel=st.tray.includes(p.id);const s=list(p.slides);
 function renderTray(){const T=st.tray.map(id=>P.find(p=>p.id===id)).filter(Boolean);
  $('#tray').innerHTML=T.length?T.map((p,i)=>`<li data-id="${esc(p.id)}"><span>${esc(p.client)} · ${esc(p.title)}</span><button data-m="-1" aria-label="Move up">↑</button><button data-m="1" aria-label="Move down">↓</button><button data-m="x" aria-label="Remove">✕</button></li>`).join(''):'<li><span>Add projects from the grid.</span></li>';
  const decks=new Set(T.map(p=>p.deckId));$('#make').disabled=!T.length||!CFG.deckMakerUrl;
- $('#trayNote').textContent=!CFG.deckMakerUrl&&P.length?'Deck making isn’t set up yet (deck maker link missing in data.json).':decks.size>1?`These projects sit in ${decks.size} different master decks, so you'll get ${decks.size} files. Merge them with Slides → File → Import slides.`:'';
+ $('#trayNote').textContent=!CFG.deckMakerUrl&&P.length?'Deck making isn’t set up yet (deck maker link not added yet).':decks.size>1?`These projects sit in ${decks.size} different master decks, so you'll get ${decks.size} files. Merge them with Slides → File → Import slides.`:'';
  $('#made').innerHTML=MADE.length?'<b>Recent decks</b>'+MADE.slice(0,6).map(m=>list(m.files).map(f=>/^https:\/\//.test(f.url)?`<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title)}</a>`:'').join('')).join(''):'';
 }
 
