@@ -83,11 +83,16 @@ dialog .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1
 .tplbtn{display:inline-flex;align-items:center;background:var(--pink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;text-decoration:none;min-height:40px}
 .how .tplbtn{color:#fff}
 .howbtn{display:none;margin:0 0 12px;font-size:13px;padding:6px 12px;min-height:34px}
+#lock{position:fixed;inset:0;z-index:50;background:var(--pink);display:grid;place-items:center;padding:20px}
+#lock form{background:var(--card);color:var(--ink);border-radius:22px;padding:28px;width:min(380px,100%);display:grid;gap:12px}
+#lock h1{font-size:26px}#lock .err{color:#c0003a;font-size:14px;min-height:1em;margin:0}
+body.locked{overflow:hidden}
 .banner{background:#ffd84d;color:#3b2a00;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:12px;display:none}
 @media(max-width:900px){main{grid-template-columns:1fr}aside{position:static;max-height:none}}
 @media(max-width:600px){dialog .two{grid-template-columns:1fr}.row .lab{width:100%}}
 @media(prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s,border-color .15s}}
-</style></head><body>
+</style></head><body class="locked">
+<div id="lock"><form id="lockForm"><h1>TSA Creds Library</h1><p class="note" style="margin:0">Enter the team password to continue.</p><input type="password" id="pw" autocomplete="current-password" aria-label="Password" placeholder="Password" required><button class="pri" type="submit">Unlock</button><p class="err" id="pwErr" role="alert"></p></form></div>
 <header>
  <h1>TSA Creds Library</h1>
  <p>Filter the work, pick the projects, get a tailored creds deck in Google Slides. Projects from older masters live in the archive.</p>
@@ -108,8 +113,8 @@ dialog .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1
   <ol class="add">
    <li><div><b>Build the slides</b><span>Fill the template in this year's master.</span></div></li>
    <li><div><b>Copy the slide links</b><span>Right-click slides → "Copy link to slide".</span></div></li>
-   <li><div><b>Add it here</b><span>"+ Add project", then paste into data.json.</span></div></li>
-   <li><div><b>New master deck</b><span>Add it to "decks" in data.json.</span></div></li>
+   <li><div><b>Add it here</b><span>"+ Add project", then upload the new data file.</span></div></li>
+   <li><div><b>New master deck</b><span>Ask Claude to set it up.</span></div></li>
   </ol>
  </div>
 </div></div>
@@ -160,7 +165,7 @@ dialog .chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:1
  <label>Notes<textarea name="notes" rows="2"></textarea></label>
  <label class="chk"><input type="checkbox" name="archived"> Archived</label>
  </div>
- <div id="outBox" style="display:none;gap:10px"><p class="note" id="outMsg"></p><textarea id="outJson" rows="12" readonly></textarea><div class="bar"><button type="button" class="pri" id="copyJson">Copy</button><a id="ghLink" class="tplbtn" style="background:var(--navy)" target="_blank" rel="noopener">Open data.json on GitHub ↗</a><button class="ghost" value="cancel" formnovalidate>Close</button></div></div>
+ <div id="outBox" style="display:none;gap:10px"><p class="note" id="outMsg"></p><textarea id="outJson" rows="12" readonly></textarea><div class="bar"><button type="button" class="pri" id="copyJson">Copy</button><button type="button" class="pri" id="dlData" style="background:var(--navy)">Download updated data file</button><a id="ghLink" class="tplbtn" style="background:var(--navy)" target="_blank" rel="noopener">Upload it on GitHub ↗</a><button class="ghost" value="cancel" formnovalidate>Close</button></div></div>
  <div class="bar" id="mainBar"><button class="pri" value="save">Next</button><button class="ghost" value="cancel" formnovalidate>Cancel</button><span class="note" id="dlgErr"></span></div>
 </form></dialog>
 <script>
@@ -256,9 +261,9 @@ F.addEventListener('submit',e=>{if(e.submitter&&e.submitter.value==='cancel'){$(
   industry:sp(g('industry')),services:[...F.querySelectorAll('[name=svc]:checked')].map(c=>c.value),summary:g('summary'),deckId:L.deck,slides:L.slides,driveLink:g('driveLink'),notes:g('notes'),
   archived:F.elements.archived.checked,yearOk:F.elements.yearOk.checked});
  $('#outJson').value=JSON.stringify(p,null,1);
- const gh=CFG.repo?`https://github.com/${CFG.repo}/edit/main/data.json`:'';
+ const gh=CFG.repo?`https://github.com/${CFG.repo}/upload/main`:'';pending=p;$('#dlData').textContent='Download updated data file';
  $('#ghLink').style.display=gh?'':'none';if(gh)$('#ghLink').href=gh;
- $('#outMsg').textContent=editing?'Copy this and replace the project with id "'+p.id+'" in data.json.':'Copy this and paste it as a new entry in the "projects" list in data.json.';
+ $('#outMsg').textContent='Click Download, then upload the downloaded data.enc.json to GitHub (it replaces the old one). The change shows for everyone once it’s committed.';
  F.querySelector('.fields').style.display='none';$('#mainBar').style.display='none';$('#outBox').style.display='grid'});
 $('#copyJson').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#outJson').value);$('#copyJson').textContent='Copied'}catch(e){$('#outJson').select()}});
 
@@ -267,11 +272,31 @@ let CFG={};
 const stars=new Set();try{JSON.parse(localStorage.getItem('tsaStars')||'[]').forEach(x=>stars.add(x))}catch(e){}
 const saveStars=()=>{try{localStorage.setItem('tsaStars',JSON.stringify([...stars]))}catch(e){}};
 function save(p){p.starred?stars.add(p.id):stars.delete(p.id);saveStars()}
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
- CFG=d;DECKS=d.decks||{};SET={baseDeck:d.baseDeck};
+let KEY=null,SALT=null,RAW=null,pending=null;
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const bu=a=>{let s='';new Uint8Array(a).forEach(c=>s+=String.fromCharCode(c));return btoa(s)};
+async function deriveKey(pw,salt,iter){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function start(d){RAW=d;CFG=d;DECKS=d.decks||{};SET={baseDeck:d.baseDeck};
  P=list(d.projects).map(p=>({...p,starred:stars.has(p.id)||(!localStorage.getItem('tsaStars')&&!!p.starred)}));
  P.forEach(p=>{if(p.starred)stars.add(p.id)});
- render()}).catch(()=>{banner('Couldn’t load the project list (data.json).');render()});
+ document.body.classList.remove('locked');$('#lock').style.display='none';render()}
+const encP=fetch('data.enc.json',{cache:'no-store'}).then(r=>r.json());
+async function unlock(pw){const e=await encP;SALT=ub(e.salt);const key=await deriveKey(pw,SALT,e.iter);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(e.iv)},key,ub(e.ct));KEY=key;ENC=e;start(JSON.parse(new TextDecoder().decode(pt)))}
+let ENC=null;
+$('#lockForm').addEventListener('submit',async e=>{e.preventDefault();$('#pwErr').textContent='';
+ try{await unlock($('#pw').value);try{sessionStorage.setItem('tsaPw',$('#pw').value)}catch(x){}}
+ catch(err){$('#pwErr').textContent=err&&err.name==='OperationError'?'That password isn’t right.':'Couldn’t load the project list. Check your connection and try again.'}});
+(async()=>{let s=null;try{s=sessionStorage.getItem('tsaPw')}catch(e){}if(s){try{await unlock(s)}catch(e){}}if(!KEY)$('#pw').focus()})();
+$('#dlData').addEventListener('click',async()=>{if(!pending||!KEY)return;
+ const d=JSON.parse(JSON.stringify(RAW));const {starred,...p}=pending;p.starred=false;
+ const i=d.projects.findIndex(x=>x.id===p.id);if(i>=0)d.projects[i]=p;else d.projects.push(p);d.updated=new Date().toISOString().slice(0,10);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},KEY,new TextEncoder().encode(JSON.stringify(d)));
+ const out=JSON.stringify({v:1,kdf:'PBKDF2-SHA256',iter:ENC.iter,salt:ENC.salt,iv:bu(iv),ct:bu(ct)});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/json'}));a.download='data.enc.json';document.body.appendChild(a);a.click();a.remove();
+ $('#dlData').textContent='Downloaded ✓'});
 
 // deck making via the Apps Script deck maker
 function plan(T){const base=SET.baseDeck,o={intro:$('#oIntro').checked,div:$('#oDiv').checked,team:$('#oTeam').checked,end:$('#oEnd').checked};
